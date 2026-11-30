@@ -3,98 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-    <link rel="stylesheet" href="js-tyyli.css">
-    
-    <title>Väistelypeli</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            user-select: none;
-            -webkit-user-select: none;
-        }
-        body {
-            background-color: #1a1a2e;
-            color: #ffffff;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            height: 100vh;
-            overflow: hidden;
-        }
-        #game-container {
-            position: relative;
-            width: 100%;
-            max-width: 500px;
-            height: 85vh;
-            max-height: 750px;
-            border: 3px solid #e94560;
-            border-radius: 12px;
-            overflow: hidden;
-            background-color: #16213e;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-        }
-        canvas {
-            display: block;
-            width: 100%;
-            height: 100%;
-        }
-        #ui {
-            position: absolute;
-            top: 15px;
-            left: 20px;
-            right: 20px;
-            display: flex;
-            justify-content: space-between;
-            font-size: 1.2rem;
-            font-weight: bold;
-            pointer-events: none;
-        }
-        #overlay {
-            position: absolute;
-            inset: 0;
-            background: rgba(22, 33, 62, 0.85);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 20px;
-        }
-        h1 {
-            font-size: 2.2rem;
-            margin-bottom: 10px;
-            color: #e94560;
-        }
-        p {
-            margin-bottom: 25px;
-            color: #a2a8d3;
-            line-height: 1.5;
-        }
-        button {
-            background-color: #e94560;
-            color: white;
-            border: none;
-            padding: 15px 35px;
-            font-size: 1.2rem;
-            font-weight: bold;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: transform 0.1s, background-color 0.2s;
-        }
-        button:hover {
-            background-color: #ff5773;
-        }
-        button:active {
-            transform: scale(0.95);
-        }
-    </style>
+    <title>Reaktiopeli</title>
+    <link rel="stylesheet" href="peli.css">
 </head>
 
+<body>
     <nav class="navbar">
         <a href="#" class="logo">Brändi</a>
 
@@ -109,203 +22,20 @@
             <li><a href="peli.html">Peli</a></li>
         </ul>
     </nav>
-<body>
 
-<div id="game-container">
-    <div id="ui">
-        <span>Pisteet: <span id="score">0</span></span>
-        <span>Ennätys: <span id="highscore">0</span></span>
+    <h1>Reaktiopeli</h1>
+    <p>Yritä klikata palloa mahdollisimman monta kertaa!</p>
+
+    <div id="game">
+        <div id="score">Pisteet: 0</div>
+        <div id="timer">Aikaa: 15</div>
+
+        <button id="target">●</button>
     </div>
-    <canvas id="gameCanvas"></canvas>
-    <div id="overlay">
-        <h1 id="title">VÄISTELYPELI</h1>
-        <p id="instructions">Liiku nuolinäppäimillä, hiirellä tai sormella.<br>Väistä putoavia esteitä!</p>
-        <button id="startBtn">Pelaa</button>
-    </div>
-</div>
 
-<script>
-    const canvas = document.getElementById('gameCanvas');
-    const ctx = canvas.getContext('2d');
-    const container = document.getElementById('game-container');
-    const scoreEl = document.getElementById('score');
-    const highscoreEl = document.getElementById('highscore');
-    const overlay = document.getElementById('overlay');
-    const titleEl = document.getElementById('title');
-    const instructionsEl = document.getElementById('instructions');
-    const startBtn = document.getElementById('startBtn');
+    <button id="start">Aloita peli</button>
 
-    let animationId;
-    let score = 0;
-    let highscore = localStorage.getItem('dodgeHighscore') || 0;
-    highscoreEl.textContent = highscore;
-    let gameActive = false;
-
-    // Pelaajan asetukset (suhteelliset arvot responsiivisuutta varten)
-    const player = {
-        x: 0.5,
-        y: 0.88,
-        widthRatio: 0.12,
-        heightRatio: 0.03,
-        speed: 0.015,
-        color: '#4ecca3'
-    };
-
-    let obstacles = [];
-    let spawnTimer = 0;
-    let difficulty = 1;
-    const keys = { ArrowLeft: false, ArrowRight: false, a: false, d: false };
-
-    // Skaalataan canvas vastaamaan säiliön todellista pikselikokoa
-    function resizeCanvas() {
-        canvas.width = container.clientWidth;
-        canvas.height = container.clientHeight;
-    }
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
-
-    // Näppäimistöohjaus
-    window.addEventListener('keydown', (e) => {
-        if (keys.hasOwnProperty(e.key)) keys[e.key] = true;
-    });
-    window.addEventListener('keyup', (e) => {
-        if (keys.hasOwnProperty(e.key)) keys[e.key] = false;
-    });
-
-    // Kosketus- ja hiiriohjaus
-    function handlePointerMove(clientX) {
-        if (!gameActive) return;
-        const rect = canvas.getBoundingClientRect();
-        const relativeX = (clientX - rect.left) / rect.width;
-        player.x = Math.max(player.widthRatio / 2, Math.min(1 - player.widthRatio / 2, relativeX));
-    }
-
-    canvas.addEventListener('touchmove', (e) => {
-        e.preventDefault();
-        handlePointerMove(e.touches[0].clientX);
-    }, { passive: false });
-
-    canvas.addEventListener('mousemove', (e) => {
-        if (e.buttons === 1 || e.pointerType === 'mouse') {
-            handlePointerMove(e.clientX);
-        }
-    });
-
-    function startGame() {
-        score = 0;
-        difficulty = 1;
-        obstacles = [];
-        player.x = 0.5;
-        scoreEl.textContent = score;
-        gameActive = true;
-        overlay.style.display = 'none';
-        loop();
-    }
-
-    function gameOver() {
-        gameActive = false;
-        cancelAnimationFrame(animationId);
-        if (score > highscore) {
-            highscore = score;
-            localStorage.setItem('dodgeHighscore', highscore);
-            highscoreEl.textContent = highscore;
-        }
-        titleEl.textContent = 'PELI OHI!';
-        instructionsEl.textContent = `Sait ${score} pistettä.`;
-        startBtn.textContent = 'Pelaa uudelleen';
-        overlay.style.display = 'flex';
-    }
-
-    function update() {
-        // Pelaajan liike näppäimillä
-        if (keys.ArrowLeft || keys.a) player.x -= player.speed;
-        if (keys.ArrowRight || keys.d) player.x += player.speed;
-        player.x = Math.max(player.widthRatio / 2, Math.min(1 - player.widthRatio / 2, player.x));
-
-        // Uusien esteiden luonti
-        spawnTimer++;
-        const spawnRate = Math.max(20, Math.floor(60 - difficulty * 3));
-        if (spawnTimer >= spawnRate) {
-            const widthRatio = 0.1 + Math.random() * 0.15;
-            obstacles.push({
-                x: Math.random() * (1 - widthRatio),
-                y: -0.05,
-                widthRatio: widthRatio,
-                heightRatio: 0.03,
-                speed: (0.005 + Math.random() * 0.004) * (1 + difficulty * 0.1),
-                color: '#e94560'
-            });
-            spawnTimer = 0;
-        }
-
-        // Esteiden päivitys ja törmäystarkistus
-        const pLeft = player.x - player.widthRatio / 2;
-        const pRight = player.x + player.widthRatio / 2;
-        const pTop = player.y - player.heightRatio / 2;
-        const pBottom = player.y + player.heightRatio / 2;
-
-        for (let i = obstacles.length - 1; i >= 0; i--) {
-            const obs = obstacles[i];
-            obs.y += obs.speed;
-
-            // Törmäys
-            if (
-                pLeft < obs.x + obs.widthRatio &&
-                pRight > obs.x &&
-                pTop < obs.y + obs.heightRatio &&
-                pBottom > obs.y
-            ) {
-                gameOver();
-                return;
-            }
-
-            // Pisteen lisäys kun este menee ohi
-            if (obs.y > 1) {
-                obstacles.splice(i, 1);
-                score++;
-                scoreEl.textContent = score;
-                if (score % 10 === 0) difficulty += 0.5;
-            }
-        }
-    }
-
-    function draw() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-        // Piirrä pelaaja
-        const pw = player.widthRatio * canvas.width;
-        const ph = player.heightRatio * canvas.height;
-        const px = player.x * canvas.width - pw / 2;
-        const py = player.y * canvas.height - ph / 2;
-
-        ctx.fillStyle = player.color;
-        ctx.beginPath();
-        ctx.roundRect(px, py, pw, ph, 6);
-        ctx.fill();
-
-        // Piirrä esteet
-        obstacles.forEach(obs => {
-            const ow = obs.widthRatio * canvas.width;
-            const oh = obs.heightRatio * canvas.height;
-            const ox = obs.x * canvas.width;
-            const oy = obs.y * canvas.height;
-
-            ctx.fillStyle = obs.color;
-            ctx.beginPath();
-            ctx.roundRect(ox, oy, ow, oh, 6);
-            ctx.fill();
-        });
-    }
-
-    function loop() {
-        if (!gameActive) return;
-        update();
-        draw();
-        animationId = requestAnimationFrame(loop);
-    }
-
-    startBtn.addEventListener('click', startGame);
-</script>
+    <script src="peli.js"></script>
 
 </body>
 </html>
