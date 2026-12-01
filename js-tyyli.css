@@ -64,6 +64,47 @@
     display: block;
 }
 
+/* 1. Sivun vaihto efektillä */
+@view-transition {
+    navigation: auto;
+}
+
+/* 2. Määritellään animaation kesto ja pehmennys */
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: 0.4s;
+    animation-timing-function: ease-in-out;
+}
+
+/* 3. Poistuvan sivun animaatio (fade-out) */
+::view-transition-old(root) {
+    animation-name:fade-out;
+}
+
+/* 4. Latautuvan sivun animaatio (fade-in) */
+::view-transition-new(root) {
+    animation-name: fade-in;
+}
+
+/* Animaatioiden vaiheet */
+@keyframes fade-out {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
 /* Responsive layout - makes a two column-layout instead of four columns */
 @media screen and (max-width: 800px) {
   .column {
