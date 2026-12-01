@@ -3,14 +3,12 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-	<!-- linkki lightboxin css-tiedostoon -->
-     <link rel="stylesheet" href="https://lokeshdhakar.com/projects/lightbox2/vendor/lightbox2/css/lightbox.min.css">
+
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/6/w3.css">
+    <style>.mySlides {display:none;}</style>
     
     <link rel="stylesheet" href="js-tyyli.css">
 
-    <!-- linkki lightboxin js-tiedostoon -->
-     <script src="https://lokeshdhakar.com/projects/lightbox2/vendor/lightbox2/js/lightbox-plus-jquery.min.js"></script>
     <title>Verkkosivu</title>
     <script>
         // selaimen välimuistin käyttäminen //
@@ -33,7 +31,49 @@
         </ul>
     </nav>
 
-    <main>
+    <main class="w3-container">
+
+        <div class="w3-display-container">
+
+        <div class="w3-display-container mySlides" style="max-width: 500px">
+            <img src="kuvat/abyssinian.jpg" style="width:100%">
+            <div class="w3-display-bottomleft w3-large w3-container w3-padding-16 w3-black">
+                Rotu: abessiinialainen
+            </div>
+        </div>
+
+        <div class="w3-display container mySlides" style="max-width: 500px">
+            <img src="kuvat/himalayan.jpg" style="width: 100%">
+            <div class="w3-display-bottomleft w3-large w3-container w3-padding-16 w3-black">
+                Rotu: himalayan
+            </div>
+        </div>
+
+        <div class="w3-display-container mySlides" style="max-width: 500px">
+            <img src="kuvat/rex.jpg" style="width: 100%">
+            <div class="w3-display-bottomleft w3-large w3-container w3-padding-16 w3-black">
+                Rotu: rex
+            </div>
+        </div>
+
+        <script>
+            let slideIndex = 0;
+            carousel();
+
+            function carousel() {
+            const slides = document.querySelectorAll(".mySlides");
+
+            slides.forEach(slide => {
+                slide.style.display = "none";
+            });
+
+            slideIndex++;
+            if (slideIndex > slides.length) {slideIndex = 1}
+                slides[slideIndex - 1].style.display = "block";
+
+                setTimeout(carousel, 2000);
+            }
+        </script>
         
     </main>
 
