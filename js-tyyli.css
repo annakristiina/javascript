@@ -27,8 +27,6 @@ body {
     color: var(--text-color);
 }
 
-
-
 .navbar {
     display: flex;
     justify-content: space-between;
@@ -36,12 +34,14 @@ body {
     background-color: var(--bg-color);
     color: var(--text-color);
     padding: 1rem 2rem;
+    margin-left: auto;
 }
 
 .nav-links {
     list-style: none; /* listamerkit pois */
     display: flex;
     gap: 1.5rem;
+    margin-left: auto;
 }
 
 .logo, .nav-links a {
@@ -49,6 +49,10 @@ body {
     text-decoration: none;
     font-size: 1rem;
     transition: color 0.3s;
+}
+
+#theme-toggle {
+    margin-left: 20px;
 }
 
 .hamburger {
