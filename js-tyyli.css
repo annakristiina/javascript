@@ -6,6 +6,14 @@
     --border-color: #dddddd;
 }
 
+html.dark-theme {
+    --bg-color: #1a1a2e;
+    --surface-color: #1e1e1e;
+    --text-color: #f0f0f0;
+    --accent-color: #4da3ff;
+    --border-color: #333333;
+}
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -16,16 +24,10 @@ body {
     font-family: Arial, sans-serif;
     text-align: center;
     background-color: var(--bg-color);
-    color: white;
+    color: var(--text-color);
 }
 
-html.dark-theme {
-    --bg-color: #1a1a2e;
-    --surface-color: #1e1e1e;
-    --text-color: #f0f0f0;
-    --accent-color: #4da3ff;
-    --border-color: #333333;
-}
+
 
 .navbar {
     display: flex;
