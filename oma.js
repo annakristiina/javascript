@@ -1,3 +1,11 @@
+let hamburgerBtn = document.getElementById('hamburger-btn');
+let navLinks = document.getElementById('nav-links');
+
+// toggle vaihtaa active-luokkaa klikatessa //
+hamburgerBtn.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+});
+
 /* Sivun teeman vaihtaminen (tumma/vaalea) */
 
 const teemaNappi = document.getElementById('theme-toggle');
@@ -33,13 +41,6 @@ teemaNappi.addEventListener('click', () => {
     paivitaNapinTeksti();
 });
 
-let hamburgerBtn = document.getElementById('hamburger-btn');
-let navLinks = document.getElementById('nav-links');
-
-// toggle vaihtaa active-luokkaa klikatessa //
-hamburgerBtn.addEventListener('click', () => {
-    navLinks.classList.toggle('active');
-});
 
 /* Kuvakaruselli*/
 let slideIndex = 0;
