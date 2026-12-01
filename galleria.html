@@ -3,6 +3,13 @@
     <head>
 	    <meta charset="UTF-8">
 	    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <script>
+            if (localStorage.getItem('teema') === 'tumma') {
+            document.documentElement.classList.add('dark-theme');
+            }
+        </script>
+
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 	    <!-- linkki lightboxin css-tiedostoon -->
         <link rel="stylesheet" href="https://lokeshdhakar.com/projects/lightbox2/vendor/lightbox2/css/lightbox.min.css">
@@ -25,6 +32,8 @@
             <button class="hamburger" id="hamburger-btn">
                 <i class="fa fa-bars"></i>
             </button>
+
+            <button id="theme-toggle">Tumma</button>
 
             <ul class="nav-links" id="nav-links">
                 <li><a href="index.html">Etusivu</a></li>

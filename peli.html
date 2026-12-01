@@ -3,6 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <script>
+        if (localStorage.getItem('teema') === 'tumma') {
+        document.documentElement.classList.add('dark-theme');
+        }
+    </script>
+
     <title>Reaktiopeli</title>
     <link rel="stylesheet" href="js-tyyli.css">
 </head>
@@ -15,6 +22,8 @@
         <button class="hamburger" id="hamburger-btn">
             <i class="fa fa-bars"></i>
         </button>
+
+        <button id="theme-toggle">Tumma</button>
 
         <ul class="nav-links" id="nav-links">
             <li><a href="index.html">Etusivu</a></li>
