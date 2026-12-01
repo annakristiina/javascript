@@ -2,8 +2,13 @@
     box-sizing: border-box;
     margin: 0;
     padding: 0;
+}
+
+body {
     font-family: Arial, sans-serif;
+    text-align: center;
     background-color: #1a1a2e;
+    color: white;
 }
 
 .navbar {
@@ -38,22 +43,6 @@
     border: none;
 }
 
-.galleria {
-  display: grid;
-  width: 100%;
-  height: 100vh;
-  grid-template-columns: repeat(4, 1fr);
-  grid-template-rows: repeat(2, 1fr);
-  gap: 4px;
-}
-
-.galleria img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
 .mySlides {
     position: relative;
     margin: 0 auto;
@@ -62,6 +51,73 @@
 .mySlides img {
     width: 100%;
     display: block;
+}
+
+.galleria {
+    display: grid;
+    width: 100%;
+    height: 100vh;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 4px;
+}
+
+.galleria img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+#game {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    height: 400px;
+    margin: 20px auto;
+    background-color: #f9f9f7;
+    border: 2px solid #e94560;
+    border-radius: 10px;
+    overflow: hidden;
+    color: black;
+}
+
+#score, #timer {
+    position: absolute;
+    top: 10px;
+    font-size: 18px;
+}
+
+#score {
+    left: 10px;
+}
+
+#timer {
+    right: 10px;
+}
+
+#target {
+    position: absolute;
+    display: none;
+    width: 60px;
+    height: 60px;
+    border: none;
+    background-image: url(kuvat/marsu-paa.png);
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: transparent;
+    cursor: pointer;
+}
+
+#start {
+    padding: 12px 30px;
+    background-color: #e94560;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    cursor: pointer;
 }
 
 /* 1. Sivun vaihto efektillä */
